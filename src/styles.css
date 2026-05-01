@@ -1,0 +1,154 @@
+.rlb-content {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rlb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.rlb-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  object-fit: cover;
+}
+
+.rlb-image-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.rlb-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rlb-button {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.rlb-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.rlb-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rlb-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.rlb-previous {
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+}
+
+.rlb-next {
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
+.rlb-label {
+  position: absolute;
+  bottom: 1rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rlb-current {
+  left: 1rem;
+}
+
+.rlb-total {
+  left: 4rem;
+}
+
+.rlb-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin: auto;
+}
+
+.rlb-spinner-circle {
+  width: 100%;
+  height: 100%;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 999px;
+}
+
+.rlb-error {
+  padding: 1rem;
+  color: #fff;
+  text-align: center;
+  pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .rlb-button {
+    padding: 0.625rem;
+  }
+
+  .rlb-previous {
+    left: 0.5rem;
+  }
+
+  .rlb-next {
+    right: 0.5rem;
+  }
+
+  .rlb-close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .rlb-current {
+    left: 0.75rem;
+  }
+
+  .rlb-total {
+    left: 3.25rem;
+  }
+}
